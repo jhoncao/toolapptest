@@ -9,10 +9,9 @@ import java.util.concurrent.CountDownLatch;
  /**
   * 本类用于演示 CountDownLatch 的一个用法
   * 多个线程等待一个线程完成工作,然后多个线程同时开始工作
-  * 这里假设我们要进行一次压测, 首先准备 1000 个线程,
-  * 当 1000 个线程都准备完毕后同时发起请求,来达到模拟高峰期用户访问的效果
+  * 这里假设我们要进行一次压测, 首先准备 threadCount 个线程,
+  * 当 threadCount 个线程都准备完毕后同时发起请求,来达到模拟高峰期用户访问的效果
   *
-  * @author Catch
   */
  @Slf4j
  public class CountDownLatchUse {
@@ -28,7 +27,7 @@ import java.util.concurrent.CountDownLatch;
                  StopWatch stopWatch = new StopWatch();
                  stopWatch.start();
                  try {
-                     // 可以在 begin.await() 前进行一些准备或初始化工作
+                     // begin.await() 前进行一些准备或初始化工作
                      initCountDownLatch.await();
                      // 模拟压测耗时, 有的快有的慢
                      long sleepTime = (long) (Math.random() * 5000);
