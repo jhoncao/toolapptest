@@ -1,8 +1,7 @@
-package com.tansun.batch.model;
+package com.tansun.model.batch;
 
 import java.io.Serializable;
 
-import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.Getter;
 import lombok.NoArgsConstructor;

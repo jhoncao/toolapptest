@@ -1,4 +1,4 @@
-package com.tansun.batch.model;
+package com.tansun.model.batch;
 
 import lombok.Data;
 import lombok.Getter;

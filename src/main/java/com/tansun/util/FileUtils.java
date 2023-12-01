@@ -1,7 +1,7 @@
 package com.tansun.util;
 
 import cn.hutool.core.io.file.FileWriter;
-import com.tansun.batch.model.UnitInfo;
+import com.tansun.model.batch.UnitInfo;
 import lombok.extern.slf4j.Slf4j;
 
 import java.io.BufferedReader;

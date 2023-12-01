@@ -1,7 +1,7 @@
 package com.tansun.controller;
 
-import com.tansun.batch.model.Address;
-import com.tansun.batch.model.User;
+import com.tansun.model.batch.Address;
+import com.tansun.model.batch.User;
 import com.tansun.service.DistributedLockSimulation;
 import com.tansun.util.redis.RedisClusterProbe;
 import lombok.extern.slf4j.Slf4j;
