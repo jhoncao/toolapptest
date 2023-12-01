@@ -2,15 +2,14 @@ package com.tansun.util;
 
 import cn.hutool.core.io.file.FileWriter;
 import com.tansun.batch.model.UnitInfo;
+import lombok.extern.slf4j.Slf4j;
 
 import java.io.BufferedReader;
-import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStreamReader;
-import java.io.OutputStreamWriter;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -18,10 +17,7 @@ import java.util.Date;
 import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.List;
-import java.util.stream.IntStream;
 import java.util.stream.Stream;
-
-import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
 public class FileUtils {

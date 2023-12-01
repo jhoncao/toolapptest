@@ -15,14 +15,14 @@ import lombok.extern.slf4j.Slf4j;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 @Slf4j
-public class DateUtil {
+public final class DateUtil {
   private static Object lock = new Object();
   public static final String FORMAT_DATE = "yyyy-MM-dd";
   public static final String FORMAT_DATETIME = "yyyy-MM-dd HH:mm:ss";
   public static final String FORMAT_TIME = "HH:mm:ss";
   public static final String FORMAT_SECONDS = "HH:mm:ss:SSS";
 
-  public DateUtil() {
+  private DateUtil() {
   }
 
   public static String getDate() {

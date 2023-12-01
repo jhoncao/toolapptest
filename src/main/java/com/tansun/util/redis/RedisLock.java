@@ -1,6 +1,5 @@
-package com.tansun.util;
+package com.tansun.util.redis;
 
-import cn.hutool.core.lang.UUID;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.io.ByteArrayResource;
@@ -8,11 +7,12 @@ import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.data.redis.core.script.DefaultRedisScript;
 import org.springframework.scripting.support.ResourceScriptSource;
 import org.springframework.stereotype.Component;
-import org.springframework.util.StringUtils;
+import org.springframework.util.ObjectUtils;
 
 import javax.annotation.PostConstruct;
 import java.util.Collections;
 import java.util.List;
+import java.util.UUID;
 import java.util.concurrent.TimeUnit;
 
 /**
@@ -46,7 +46,7 @@ public class RedisLock {
         String value = uuid + SPLIT + (timeUnit.toMillis(timeout) + System.currentTimeMillis());
 
         // 如果为空，则设置值
-        if (StringUtils.isEmpty(currentLock)) {
+        if (ObjectUtils.isEmpty(currentLock)) {
             if (stringRedisTemplate.opsForValue().setIfAbsent(lockKey, value, timeout, timeUnit)) {
                 // 对应setnx命令，可以成功设置,也就是key不存在，获得锁成功
                 return true;
@@ -64,7 +64,7 @@ public class RedisLock {
         }
     }
     
-    /*
+    /**
      * 保存lua脚本
      */
     private DefaultRedisScript<List> getRedisScript;
