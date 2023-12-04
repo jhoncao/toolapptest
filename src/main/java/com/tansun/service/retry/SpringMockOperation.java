@@ -1,6 +1,8 @@
 package com.tansun.service.retry;
 
+import com.tansun.util.AtomicCounter;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.retry.annotation.Backoff;
 import org.springframework.retry.annotation.Recover;
 import org.springframework.retry.annotation.Retryable;
@@ -15,15 +17,22 @@ import java.util.concurrent.atomic.AtomicInteger;
 @Service
 @Slf4j
 public class SpringMockOperation {
-    private static AtomicInteger objectStorageFailCount = new AtomicInteger(0);
-    private static AtomicInteger redisFailCount = new AtomicInteger(0);
-    private static AtomicInteger mqFailCount = new AtomicInteger(0);
 
-    private static AtomicInteger databaseFailCount = new AtomicInteger(0);
+    @Autowired
+    private AtomicCounter objectStorageFailCount;
 
-    private static AtomicInteger feignFailCount = new AtomicInteger(0);
+    @Autowired
+    private AtomicCounter redisFailCount;
 
-    private static AtomicInteger socketFailCount = new AtomicInteger(0);
+    @Autowired
+    private AtomicCounter mqFailCount;
+
+    @Autowired
+    private AtomicCounter databaseFailCount;
+
+    @Autowired
+    private AtomicCounter socketFailCount;
+
 
 /**
  * interceptor：Retry interceptor bean name to be applied for retryable method.
@@ -54,10 +63,12 @@ public class SpringMockOperation {
      */
     @Retryable(value = IOException.class, maxAttempts = 3, backoff = @Backoff(delay = 1000, multiplier = 2))
     public String accessObjectStorage(String bucketName, String objectKey) throws IOException {
-        log.info("objectStorageFailCount: " + objectStorageFailCount.incrementAndGet());
+        objectStorageFailCount.increment();
         if (Math.random() > 0.5) {
+            log.info("objectStorageFailCount: " + objectStorageFailCount.getCount());
             throw new IOException("Failed to access object storage");
         }
+        log.info("objectStorageSuccessCount: " + objectStorageFailCount.getCount());
         return "Data from " + bucketName;
     }
 
@@ -86,10 +97,12 @@ public class SpringMockOperation {
      */
     @Retryable(value = Exception.class, maxAttempts = 3, backoff = @Backoff(delay = 1000, multiplier = 1.5))
     public String accessRedis(String key, String value) throws Exception {
-        log.info("redisFailCount: " + redisFailCount.incrementAndGet());
+        redisFailCount.increment();
         if (Math.random() > 0.5) {
+            log.info("redisFailCount: " + redisFailCount.getCount());
             throw new Exception("Failed to access redis");
         }
+        log.info("redisSuccessCount: " + redisFailCount.getCount());
         return "Redis value for " + key;
     }
 
@@ -102,10 +115,12 @@ public class SpringMockOperation {
      */
     @Retryable(value = TimeoutException.class, maxAttempts = 3, backoff = @Backoff(delay = 500, multiplier = 2))
     public String sendMessageToQueue(String queueName, String message) throws TimeoutException {
-        log.info("mqFailCount: " + mqFailCount.incrementAndGet());
+        mqFailCount.increment();
         if (Math.random() > 0.5) {
+            log.info("mqFailCount: " + mqFailCount.getCount());
             throw new TimeoutException("Failed to send message to queue");
         }
+        log.info("mqSuccessCount: " + mqFailCount.getCount());
         return "Message sent to " + queueName;
     }
 
@@ -117,10 +132,12 @@ public class SpringMockOperation {
      */
     @Retryable(value = SQLException.class, maxAttempts = 3, stateful = true, backoff = @Backoff(delay = 500, multiplier = 2))
     public int queryDatabase(String query) throws SQLException {
-        log.info("databaseFailCount: " + databaseFailCount.incrementAndGet());
+        databaseFailCount.increment();
         if (Math.random() > 0.5) {
+            log.info("databaseFailCount: " + databaseFailCount.getCount());
             throw new SQLException("Database query failed");
         }
+        log.info("databaseSuccessCount: " + databaseFailCount.getCount());
         return 1; // 模拟返回值
     }
 
@@ -134,10 +151,12 @@ public class SpringMockOperation {
      */
     @Retryable(value = SocketTimeoutException.class, maxAttempts = 3, backoff = @Backoff(delay = 500, multiplier = 2))
     public String performSocketOperation(String host, int port, String message) throws SocketTimeoutException {
-        log.info("socketFailCount: " + socketFailCount.incrementAndGet());
+        socketFailCount.increment();
         if (Math.random() > 0.5) {
+            log.info("socketFailCount: " + socketFailCount.getCount());
             throw new SocketTimeoutException("Socket operation failed");
         }
+        log.info("socketSuccessCount: " + socketFailCount.getCount());
         return "Response from " + host + ":" + port;
     }
 }

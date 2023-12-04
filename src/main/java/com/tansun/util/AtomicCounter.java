@@ -1,13 +1,17 @@
 package com.tansun.util;
 
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.context.annotation.Scope;
+import org.springframework.stereotype.Component;
 
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
 
+@Component
 @Slf4j
+@Scope("prototype")
 public class AtomicCounter {
 
      private AtomicInteger count = new AtomicInteger(0);  
