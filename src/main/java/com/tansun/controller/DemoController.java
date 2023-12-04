@@ -1,7 +1,6 @@
 package com.tansun.controller;
 
 import com.tansun.feign.TestFeignClient;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -17,4 +16,5 @@ public class DemoController {
   public String getAnything() {
     return testFeignClient.getAnything();
   }
+
 }

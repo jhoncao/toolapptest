@@ -1,5 +1,8 @@
 package com.tansun.batchtest;
 
+import lombok.extern.slf4j.Slf4j;
+
+@Slf4j
 public class Test {
 
     int calculateDaysBetweenDates(String date1, String date2) {
@@ -14,6 +17,6 @@ public class Test {
 
 
         public static void main(String[] args) {
-        System.out.println("Hello World!");
+        log.info("Hello World!");
     }
 }

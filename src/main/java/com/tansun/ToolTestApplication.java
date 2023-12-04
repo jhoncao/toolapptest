@@ -1,6 +1,7 @@
 package com.tansun;
 
 import com.tansun.service.retry.SpringMockOperation;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -14,6 +15,7 @@ import org.springframework.retry.annotation.EnableRetry;
 @EnableDiscoveryClient
 @EnableRetry
 @EnableFeignClients(basePackages = "com.tansun.feign")
+//@Slf4j
 //@EnableRetry(proxyTargetClass = true)  //针对接口实现的类，需要加上这个注解
 public class ToolTestApplication {
 
@@ -26,44 +28,16 @@ public class ToolTestApplication {
    * @param mockOperation
    * @return
    */
-  @Bean
-  public CommandLineRunner commandLineRunner(SpringMockOperation mockOperation) {
-    return args -> {
-      try {
-        String objectStorageResult = mockOperation.accessObjectStorage("bucket1", "objectKey1");
-        System.out.println("Object Storage Result: " + objectStorageResult);
-      } catch (Exception e) {
-        System.err.println("Operation failed: " + e.getMessage());
-      }
-
-      try {
-        String redisResult = mockOperation.accessRedis("key1", "value1");
-        System.out.println("Redis Result: " + redisResult);
-      } catch (Exception e) {
-        System.err.println("Operation failed: " + e.getMessage());
-      }
-
-      try {
-        String mqResult = mockOperation.sendMessageToQueue("queue1", "message1");
-        System.out.println("MQ Result: " + mqResult);
-      } catch (Exception e) {
-        System.err.println("Operation failed: " + e.getMessage());
-      }
-
-      try {
-        int dbResult = mockOperation.queryDatabase("query1");
-        System.out.println("DB Result: " + dbResult);
-      } catch (Exception e) {
-        System.err.println("Operation failed: " + e.getMessage());
-      }
-
-      try {
-        String feignResult = mockOperation.performSocketOperation("http://www.baidu.com", 3,"message1");
-        System.out.println("Feign Result: " + feignResult);
-      } catch (Exception e) {
-        System.err.println("Operation failed: " + e.getMessage());
-      }
-    };
-  }
+//  @Bean
+//  public CommandLineRunner commandLineRunner(SpringMockOperation mockOperation) {
+//    return args -> {
+//      try {
+//        String objectStorageResult = mockOperation.accessObjectStorage("bucket1", "objectKey1");
+//        log.info("Object Storage Result: " + objectStorageResult);
+//      } catch (Exception e) {
+//        log.error("Operation failed: " + e.getMessage());
+//      }
+//    };
+//  }
 
 }

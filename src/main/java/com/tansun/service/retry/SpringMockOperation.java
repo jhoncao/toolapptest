@@ -1,5 +1,6 @@
 package com.tansun.service.retry;
 
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.retry.annotation.Backoff;
 import org.springframework.retry.annotation.Recover;
 import org.springframework.retry.annotation.Retryable;
@@ -9,9 +10,20 @@ import java.io.IOException;
 import java.net.SocketTimeoutException;
 import java.sql.SQLException;
 import java.util.concurrent.TimeoutException;
+import java.util.concurrent.atomic.AtomicInteger;
 
 @Service
+@Slf4j
 public class SpringMockOperation {
+    private static AtomicInteger objectStorageFailCount = new AtomicInteger(0);
+    private static AtomicInteger redisFailCount = new AtomicInteger(0);
+    private static AtomicInteger mqFailCount = new AtomicInteger(0);
+
+    private static AtomicInteger databaseFailCount = new AtomicInteger(0);
+
+    private static AtomicInteger feignFailCount = new AtomicInteger(0);
+
+    private static AtomicInteger socketFailCount = new AtomicInteger(0);
 
 /**
  * interceptor：Retry interceptor bean name to be applied for retryable method.
@@ -42,6 +54,7 @@ public class SpringMockOperation {
      */
     @Retryable(value = IOException.class, maxAttempts = 3, backoff = @Backoff(delay = 1000, multiplier = 2))
     public String accessObjectStorage(String bucketName, String objectKey) throws IOException {
+        log.info("objectStorageFailCount: " + objectStorageFailCount.incrementAndGet());
         if (Math.random() > 0.5) {
             throw new IOException("Failed to access object storage");
         }
@@ -58,11 +71,11 @@ public class SpringMockOperation {
      * @param objectKey
      * @return
      */
-    @Recover
-    public String recoverObjectStorage(IOException e, String bucketName, String objectKey) {
-        // 在这里处理重试失败的情况
-        return "Default data for " + bucketName + "/" + objectKey;
-    }
+//    @Recover
+//    public String recoverAcessObjectStorage(IOException e, String bucketName, String objectKey) {
+//        // 在这里处理重试失败的情况
+//        return "Default data for " + bucketName + "/" + objectKey;
+//    }
 
     /**
      * 模拟 Redis 调用
@@ -73,8 +86,9 @@ public class SpringMockOperation {
      */
     @Retryable(value = Exception.class, maxAttempts = 3, backoff = @Backoff(delay = 1000, multiplier = 1.5))
     public String accessRedis(String key, String value) throws Exception {
+        log.info("redisFailCount: " + redisFailCount.incrementAndGet());
         if (Math.random() > 0.5) {
-            throw new Exception("Failed to access object storage");
+            throw new Exception("Failed to access redis");
         }
         return "Redis value for " + key;
     }
@@ -88,6 +102,7 @@ public class SpringMockOperation {
      */
     @Retryable(value = TimeoutException.class, maxAttempts = 3, backoff = @Backoff(delay = 500, multiplier = 2))
     public String sendMessageToQueue(String queueName, String message) throws TimeoutException {
+        log.info("mqFailCount: " + mqFailCount.incrementAndGet());
         if (Math.random() > 0.5) {
             throw new TimeoutException("Failed to send message to queue");
         }
@@ -102,14 +117,15 @@ public class SpringMockOperation {
      */
     @Retryable(value = SQLException.class, maxAttempts = 3, stateful = true, backoff = @Backoff(delay = 500, multiplier = 2))
     public int queryDatabase(String query) throws SQLException {
+        log.info("databaseFailCount: " + databaseFailCount.incrementAndGet());
         if (Math.random() > 0.5) {
             throw new SQLException("Database query failed");
         }
-        return 42; // 模拟返回值
+        return 1; // 模拟返回值
     }
 
     /**
-     * 模拟 Feign 调用
+     * 模拟 Socket 调用
      * @param host
      * @param port
      * @param message
@@ -118,6 +134,7 @@ public class SpringMockOperation {
      */
     @Retryable(value = SocketTimeoutException.class, maxAttempts = 3, backoff = @Backoff(delay = 500, multiplier = 2))
     public String performSocketOperation(String host, int port, String message) throws SocketTimeoutException {
+        log.info("socketFailCount: " + socketFailCount.incrementAndGet());
         if (Math.random() > 0.5) {
             throw new SocketTimeoutException("Socket operation failed");
         }

@@ -1,10 +1,13 @@
 package com.tansun.util;
 
+import lombok.extern.slf4j.Slf4j;
+
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
 
+@Slf4j
 public class AtomicCounter {
 
      private AtomicInteger count = new AtomicInteger(0);  
@@ -48,7 +51,7 @@ public class AtomicCounter {
             executor.shutdown();  
             // 等待所有线程完成任务，完成后才继续执行下一步  
             executor.awaitTermination(Long.MAX_VALUE, TimeUnit.DAYS);  
-            System.out.println("耗时：" + (System.currentTimeMillis() - start) + "ms");  
-            System.out.println("执行结果：count=" + counter.getCount());  
+            log.info("耗时：" + (System.currentTimeMillis() - start) + "ms");  
+            log.info("执行结果：count=" + counter.getCount());  
         } 
 }

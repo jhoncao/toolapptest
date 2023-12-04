@@ -1,5 +1,7 @@
 package com.tansun.util.retry;
 
+import lombok.extern.slf4j.Slf4j;
+
 import java.io.IOException;
 import java.net.SocketTimeoutException;
 import java.rmi.RemoteException;
@@ -15,6 +17,7 @@ import java.util.concurrent.TimeoutException;
  * 3. 异常参数: 请传入可重试异常类型参数，避免传入类似NullPointerException类无须重试的Exception类型。
  * 4. 资源关闭: 对于定制类型的重试方法，使用完 RetryUtility 后，确保调用 shutdown 方法释放线程资源。
  */
+@Slf4j
 public class ExceptionRetryUtilityDemo {
     private static final ExceptionRetryUtility retryUtility = new ExceptionRetryUtility();
     private static final MockOperation mockOperation = new MockOperation();
@@ -23,27 +26,27 @@ public class ExceptionRetryUtilityDemo {
         // 重试分布式调用 默认策略最多重试3次, 间隔时间为 1s, 2s, 4s, 最大重试时间为 3s
         try {
             String objectStorageResult = performObjectStorageOperation();
-            System.out.println("Object Storage Result: " + objectStorageResult);
+            log.info("Object Storage Result: " + objectStorageResult);
         } catch (Exception e) {
-            System.err.println("Operation failed: " + e.getMessage());
+            log.error("Operation failed: " + e.getMessage());
         } finally {
             retryUtility.shutdown();
         }
 
         try {
             String redisResult = performRedisOperation();
-            System.out.println("Redis Result: " + redisResult);
+            log.info("Redis Result: " + redisResult);
         } catch (Exception e) {
-            System.err.println("Operation failed: " + e.getMessage());
+            log.error("Operation failed: " + e.getMessage());
         } finally {
             retryUtility.shutdown();
         }
 
         try {
             String mqResult = performMQOperation();
-            System.out.println("MQ Result: " + mqResult);
+            log.info("MQ Result: " + mqResult);
         } catch (Exception e) {
-            System.err.println("Operation failed: " + e.getMessage());
+            log.error("Operation failed: " + e.getMessage());
         } finally {
             retryUtility.shutdown();
         }
@@ -55,27 +58,27 @@ public class ExceptionRetryUtilityDemo {
 
         try {
             int dbResult = performDBOperation(retryMax, initialInterval, maxInterval);
-            System.out.println("DB Result: " + dbResult);
+            log.info("DB Result: " + dbResult);
         } catch (Exception e) {
-            System.err.println("Operation failed: " + e.getMessage());
+            log.error("Operation failed: " + e.getMessage());
         } finally {
             retryUtility.shutdown();
         }
 
         try {
             String feignResult = performFeignOperation(retryMax, initialInterval, maxInterval);
-            System.out.println("Feign Result: " + feignResult);
+            log.info("Feign Result: " + feignResult);
         } catch (Exception e) {
-            System.err.println("Operation failed: " + e.getMessage());
+            log.error("Operation failed: " + e.getMessage());
         } finally {
             retryUtility.shutdown();
         }
 
         try {
             String socketResult = performSocketOperation(retryMax, initialInterval, maxInterval);
-            System.out.println("Socket Result: " + socketResult);
+            log.info("Socket Result: " + socketResult);
         } catch (Exception e) {
-            System.err.println("Operation failed: " + e.getMessage());
+            log.error("Operation failed: " + e.getMessage());
         } finally {
             retryUtility.shutdown();
         }
