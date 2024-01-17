@@ -12,13 +12,13 @@ import okhttp3.Request;
 import okhttp3.Response;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.HttpStatus;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
 
+import javax.annotation.Resource;
 import java.io.IOException;
 
 import static com.github.tomakehurst.wiremock.client.WireMock.aResponse;
@@ -44,13 +44,13 @@ class WiremockTests {
 
   private static WireMockServer wireMockServer;
 
-  @Autowired
+  @Resource
   private MockMvc mockMvc;
 
-  @Autowired
+  @Resource
   private FeignServiceClient feignServiceClient;
   
-  @Autowired
+  @Resource
   private SpringMockOperation mockOperation;
 
   @BeforeAll

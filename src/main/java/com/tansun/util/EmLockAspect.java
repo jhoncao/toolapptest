@@ -26,7 +26,7 @@
 //@Configuration
 //public class EmLockAspect {
 //
-//    @Autowired
+//    @Resource
 //    private RedisLock redisLock;
 //
 //    /**

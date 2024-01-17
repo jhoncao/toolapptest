@@ -101,7 +101,7 @@ public class RedisController {
      * @return
      */
     @GetMapping("/probe")
-    public String probe() {
+    public boolean probe() {
         return redisClusterProbe.exexuteClusterProbe();
     }
 

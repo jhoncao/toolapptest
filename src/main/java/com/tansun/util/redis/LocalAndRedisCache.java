@@ -4,25 +4,21 @@ import org.springframework.cache.Cache;
 import org.springframework.data.redis.cache.RedisCache;
 
 import java.util.concurrent.Callable;
-import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * 本地缓存和Redis缓存
  */
 public class LocalAndRedisCache implements Cache {
-    private ConcurrentHashMap<Object, Object> localCache = new ConcurrentHashMap<>();
+    private final LocalCache localCache;
     private RedisCache redisCache;
     private TwoLevelCacheManager cacheManager;
 
-    /**
-     * 构造方法
-     * @param redisCache
-     * @param cacheManager
-     */
-    public LocalAndRedisCache(RedisCache redisCache, TwoLevelCacheManager cacheManager) {
+    public LocalAndRedisCache(RedisCache redisCache, LocalCache localCache, TwoLevelCacheManager cacheManager) {
         this.redisCache = redisCache;
+        this.localCache = localCache;
         this.cacheManager = cacheManager;
     }
+
 
     /**
      * 获取缓存名称
@@ -45,7 +41,7 @@ public class LocalAndRedisCache implements Cache {
     /**
      * 根据key获取值
      * @param key the key whose associated value is to be returned
-     * @return
+     * @return the value to which this cache maps the specified key
      */
     @Override
     public ValueWrapper get(Object key) {
@@ -89,12 +85,11 @@ public class LocalAndRedisCache implements Cache {
         }
     }
 
+
     /**
-     * 根据key获取值
-     * @param key the key whose associated value is to be returned
-     * @param type
-     * @param <T>
-     * @return
+     * 根据key和value放入本地和Redis缓存，发布消息清除其他节点的本地缓存
+     * @param key the key with which the specified value is to be associated
+     * @param value the value to be associated with the specified key
      */
     @Override
     public void put(Object key, Object value) {

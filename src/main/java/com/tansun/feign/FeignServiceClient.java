@@ -4,21 +4,22 @@ import com.tansun.FeignInvokeException;
 import com.tansun.util.AtomicCounter;
 import feign.FeignException;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpStatus;
 import org.springframework.retry.annotation.Backoff;
 import org.springframework.retry.annotation.Retryable;
+
+import javax.annotation.Resource;
 
 
 @Configuration
 @Slf4j
 public class FeignServiceClient {
 
-    @Autowired
+    @Resource
     private TestFeignClient testFeignClient;
 
-    @Autowired
+    @Resource
     private AtomicCounter testFeignClientfailCount;
 
     @Retryable(value = FeignException.class, maxAttempts = 3, backoff = @Backoff(delay = 1000, multiplier = 2))

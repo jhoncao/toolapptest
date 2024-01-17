@@ -22,7 +22,7 @@ public class RedisClusterProbe {
   @Value("${spring.redis.cluster.nodes}")
   private List<String> nodes;
 
-  public String exexuteClusterProbe(){
+  public boolean exexuteClusterProbe(){
     Set<HostAndPort> jedisClusterNodes = new HashSet<>();
     for (String node : nodes) {
       String[] parts = node.split(":");
@@ -67,17 +67,17 @@ public class RedisClusterProbe {
     } catch (JedisException ex) {
       log.error("JedisException: " + ex.getMessage(), ex);
       log.error("Can't switch to Redis Server!");
-      return "Can't switch to Redis Server!";
+      return false;
     }
 
     if (currentMasterNodeCount < ORIGIN_NODE_COUNT) {
       log.error("当前在线主节点数未就绪!");
       log.error("Can't switch to Redis Server!");
-      return "Can't switch to Redis Server!";
+      return false;
     }
 
     log.info("All active masternodes is ready!");
     log.info("You can switch to Redis Server!");
-    return "You can switch to Redis Server!";
+    return true;
   }
 }

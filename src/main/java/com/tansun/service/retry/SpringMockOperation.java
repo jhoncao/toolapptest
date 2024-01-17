@@ -2,35 +2,33 @@ package com.tansun.service.retry;
 
 import com.tansun.util.AtomicCounter;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.retry.annotation.Backoff;
-import org.springframework.retry.annotation.Recover;
 import org.springframework.retry.annotation.Retryable;
 import org.springframework.stereotype.Service;
 
+import javax.annotation.Resource;
 import java.io.IOException;
 import java.net.SocketTimeoutException;
 import java.sql.SQLException;
 import java.util.concurrent.TimeoutException;
-import java.util.concurrent.atomic.AtomicInteger;
 
 @Service
 @Slf4j
 public class SpringMockOperation {
 
-    @Autowired
+    @Resource
     private AtomicCounter objectStorageFailCount;
 
-    @Autowired
+    @Resource
     private AtomicCounter redisFailCount;
 
-    @Autowired
+    @Resource
     private AtomicCounter mqFailCount;
 
-    @Autowired
+    @Resource
     private AtomicCounter databaseFailCount;
 
-    @Autowired
+    @Resource
     private AtomicCounter socketFailCount;
 
 
